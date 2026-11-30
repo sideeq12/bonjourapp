@@ -1,0 +1,47 @@
+# TestFlight release
+
+Bonjour uses bundle ID `com.bonjour.learning`, version `1.0.0`, build `1`, and Apple team `C7U69RT62K`. Increase the iOS build number in `app.json` for each subsequent upload. Keep the version and build number in generated native files aligned when using an existing prebuild.
+
+The source lives at https://github.com/sideeq12/bonjourapp. Native folders and signing credentials are excluded from Git. The app uses no non-exempt encryption; the declaration is configured in `app.json`.
+
+## Local release without Expo cloud
+
+Install Node, npm, Xcode, CocoaPods and sign in to your Apple Developer team in Xcode Settings → Accounts. Your account must have permission to manage signing and upload builds.
+
+```sh
+npm ci
+npm test
+npm run typecheck
+npx expo prebuild --platform ios
+```
+
+Generate an archive without requiring a registered development device, then let Xcode sign the export for App Store distribution:
+
+```sh
+xcodebuild archive \
+  -workspace ios/Bonjour.xcworkspace -scheme Bonjour \
+  -configuration Release -destination 'generic/platform=iOS' \
+  -archivePath /tmp/Bonjour.xcarchive \
+  DEVELOPMENT_TEAM=C7U69RT62K CODE_SIGNING_ALLOWED=NO \
+  MARKETING_VERSION=1.0.0 CURRENT_PROJECT_VERSION=1
+
+xcodebuild -exportArchive \
+  -archivePath /tmp/Bonjour.xcarchive \
+  -exportPath /tmp/Bonjour-AppStore \
+  -exportOptionsPlist scripts/ExportOptions.plist \
+  -allowProvisioningUpdates
+```
+
+For a direct upload, copy the export options to a temporary file and change `destination` from `export` to `upload`, then run the export command with that file. This submits the build to App Store Connect, not public App Store review. An App Store Connect app record with the same bundle ID is required.
+
+Once Apple processes the upload, select the build under the app's TestFlight tab and add it to the intended internal testing group. External testers and public links may require Apple's beta review and additional beta metadata. No tester invitations are sent by these build commands.
+
+Never commit Apple private keys, signing certificates, provisioning profiles, app-specific passwords, or exported IPAs.
+
+References: [Apple upload guidance](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) and [TestFlight overview](https://developer.apple.com/testflight/).
+
+## Beta testing notes
+
+Suggested “What to Test” text:
+
+> Try onboarding with and without an exam date. Study all three Module 1 lessons, then complete its 20-question quiz in Practice. Check that a score of 16/20 unlocks Module 2 immediately. Leave a quiz after checking an answer, restart the app, and resume. Try a lower-scoring retry and verify that the best score stays unchanged. Test writing drafts, French speech, microphone denial, recording playback/deletion, large text, VoiceOver, and offline lessons. No account is required.

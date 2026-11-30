@@ -53,7 +53,7 @@ Progress uses a versioned `bonjour.device.v1` AsyncStorage snapshot. Writes are 
 
 Eleven automated tests, TypeScript checks, both Metro production exports, and an Xcode iOS simulator build have passed. Bonjour launched on an iPhone 17 Pro simulator; the first onboarding screen was visually inspected. Functional text colors pass a 4.5:1 contrast check. Automated simulator interactions were unavailable, so end-to-end touch flows and VoiceOver remain unverified. These are not a substitute for device acceptance testing. Before release, check onboarding with and without dates, all five tabs, both modules end to end, restart during a checked quiz question, microphone denial/interruption, offline voices, airplane-mode drafts, reset confirmation, VoiceOver/TalkBack, largest Dynamic Type, small phones, tablet landscape, keyboard avoidance and reduced motion. No custom continuous animation is used; navigation uses platform transitions.
 
-A full exam simulator, professionally recorded listening bank, account sync, AI feedback, app-store signing and publishing are intentionally not implemented. The existing 512px web icon is used as the brand reference; review its generated native exports at small sizes before App Store submission. No original artwork was replaced.
+A full exam simulator, professionally recorded listening bank, account sync, and AI feedback are intentionally not implemented. TestFlight signing and upload instructions are in [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md). The existing 512px web icon is used as the brand reference; review its generated native exports at small sizes before App Store submission. No original artwork was replaced.
 
 ## Official references
 
