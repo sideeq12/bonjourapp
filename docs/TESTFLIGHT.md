@@ -4,6 +4,17 @@ Bonjour uses bundle ID `com.bonjour.learning`, version `1.0.0`, build `1`, and A
 
 The source lives at https://github.com/sideeq12/bonjourapp. Native folders and signing credentials are excluded from Git. The app uses no non-exempt encryption; the declaration is configured in `app.json`.
 
+## Required App Store Connect record
+
+Before the first upload, create a new iOS app in [App Store Connect](https://appstoreconnect.apple.com/apps):
+
+- Name: Bonjour (Apple may require a unique listing name).
+- Primary language: English.
+- Bundle ID: `com.bonjour.learning`.
+- SKU: `bonjourapp`.
+
+The local distribution signing setup and version 1.0.0 build 1 export succeeded. The first upload attempt confirmed that no matching App Store Connect app record exists. Create that record before retrying the upload.
+
 ## Local release without Expo cloud
 
 Install Node, npm, Xcode, CocoaPods and sign in to your Apple Developer team in Xcode Settings → Accounts. Your account must have permission to manage signing and upload builds.
