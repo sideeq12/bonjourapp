@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Bonjour",
+    "slug": "bonjour",
+    "version": "1.0.0",
+    "orientation": "default",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.bonjour.learning",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Record your French response for private playback and self-review.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "buildNumber": "1",
+      "appleTeamId": "C7U69RT62K"
+    },
+    "android": {
+      "package": "com.bonjour.learning",
+      "permissions": [
+        "RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Record your French response for private playback and self-review."
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      "expo-status-bar"
+    ],
+    "icon": "./assets/icon.png"
+  }
+}

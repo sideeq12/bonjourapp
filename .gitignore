@@ -1,0 +1,24 @@
+node_modules/
+.expo/
+dist/
+*.log
+ios/Pods/
+ios/build/
+ios/.xcode.env.local
+android/.gradle/
+android/app/build/
+
+# Expo prebuild output; app.json is the native configuration source.
+/ios/
+/android/
+
+# Signing credentials and release outputs
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision
+*.ipa
+*.xcarchive/
+release/
