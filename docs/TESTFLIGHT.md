@@ -8,12 +8,12 @@ The source lives at https://github.com/sideeq12/bonjourapp. Native folders and s
 
 Before the first upload, create a new iOS app in [App Store Connect](https://appstoreconnect.apple.com/apps):
 
-- Name: Bonjour (Apple may require a unique listing name).
+- App Store Connect listing name: Bonjours.
 - Primary language: English.
 - Bundle ID: `com.bonjour.learning`.
-- SKU: `bonjourapp`.
+- SKU: `bonjour-ios`.
 
-The local distribution signing setup and version 1.0.0 build 1 export succeeded. The first upload attempt confirmed that no matching App Store Connect app record exists. Create that record before retrying the upload.
+The local distribution signing setup and version 1.0.0 build 1 export succeeded. The app record was created as Bonjours with SKU `bonjour-ios`; its bundle ID remains `com.bonjour.learning`.
 
 ## Local release without Expo cloud
 
