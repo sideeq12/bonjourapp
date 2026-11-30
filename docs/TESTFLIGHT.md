@@ -15,6 +15,14 @@ Before the first upload, create a new iOS app in [App Store Connect](https://app
 
 The local distribution signing setup and version 1.0.0 build 1 export succeeded. The app record was created as Bonjours with SKU `bonjour-ios`; its bundle ID remains `com.bonjour.learning`.
 
+## Latest upload
+
+Apple accepted version **1.0.0 (build 1)** on November 30, 2026. The uploader reported “Uploaded package is processing” followed by “Upload succeeded”. Processing completion and tester availability have not been independently verified.
+
+[Open Bonjours in TestFlight](https://appstoreconnect.apple.com/apps/6840914386/testflight/ios). After processing, add build 1 to an internal testing group and select the intended testers. External availability may require beta review.
+
+Apple reported missing framework dSYMs for React, ReactNativeDependencies and Hermes. These did not block upload, but crash reports inside those frameworks may lack symbols until the matching vendor dSYMs are supplied. Apple also noted the future April 2027 requirement for the iOS 27 SDK; the current iOS 26.5 SDK upload was accepted.
+
 ## Local release without Expo cloud
 
 Install Node, npm, Xcode, CocoaPods and sign in to your Apple Developer team in Xcode Settings → Accounts. Your account must have permission to manage signing and upload builds.
