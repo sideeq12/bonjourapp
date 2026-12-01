@@ -12,14 +12,12 @@
         "NSMicrophoneUsageDescription": "Record your French response for private playback and self-review.",
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "1",
+      "buildNumber": "2",
       "appleTeamId": "C7U69RT62K"
     },
     "android": {
       "package": "com.bonjour.learning",
-      "permissions": [
-        "RECORD_AUDIO"
-      ]
+      "permissions": ["RECORD_AUDIO"]
     },
     "plugins": [
       [

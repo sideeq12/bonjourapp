@@ -1,6 +1,6 @@
 # TestFlight release
 
-Bonjour uses bundle ID `com.bonjour.learning`, version `1.0.0`, build `1`, and Apple team `C7U69RT62K`. Increase the iOS build number in `app.json` for each subsequent upload. Keep the version and build number in generated native files aligned when using an existing prebuild.
+Bonjour uses bundle ID `com.bonjour.learning`, version `1.0.0`, build `2`, and Apple team `C7U69RT62K`. Increase the iOS build number in `app.json` for each subsequent upload. Keep the version and build number in generated native files aligned when using an existing prebuild.
 
 The source lives at https://github.com/sideeq12/bonjourapp. Native folders and signing credentials are excluded from Git. The app uses no non-exempt encryption; the declaration is configured in `app.json`.
 
@@ -15,7 +15,7 @@ Before the first upload, create a new iOS app in [App Store Connect](https://app
 
 The local distribution signing setup and version 1.0.0 build 1 export succeeded. The app record was created as Bonjours with SKU `bonjour-ios`; its bundle ID remains `com.bonjour.learning`.
 
-## Latest upload
+## Build 1 upload (superseded by startup fix)
 
 Apple accepted version **1.0.0 (build 1)** on November 30, 2026. The uploader reported “Uploaded package is processing” followed by “Upload succeeded”. Processing completion and tester availability have not been independently verified.
 
@@ -34,22 +34,27 @@ npm run typecheck
 npx expo prebuild --platform ios
 ```
 
-Generate an archive without requiring a registered development device, then let Xcode sign the export for App Store distribution:
+Generate the production archive with the guarded pipeline. It clears test-only runtime overrides and refreshes cached runtime podspecs before building, then inspects the actual packaged React binary to reject a debug/release C++ layout mismatch:
 
 ```sh
-xcodebuild archive \
-  -workspace ios/Bonjour.xcworkspace -scheme Bonjour \
-  -configuration Release -destination 'generic/platform=iOS' \
-  -archivePath /tmp/Bonjour.xcarchive \
-  DEVELOPMENT_TEAM=C7U69RT62K CODE_SIGNING_ALLOWED=NO \
-  MARKETING_VERSION=1.0.0 CURRENT_PROJECT_VERSION=1
+npm run archive:ios -- /tmp/Bonjour-Build2.xcarchive
 
 xcodebuild -exportArchive \
-  -archivePath /tmp/Bonjour.xcarchive \
+  -archivePath /tmp/Bonjour-Build2.xcarchive \
   -exportPath /tmp/Bonjour-AppStore \
   -exportOptionsPlist scripts/ExportOptions.plist \
   -allowProvisioningUpdates
 ```
+
+Before submission, run a standalone **Release** simulator build and the startup regression check:
+
+```sh
+npx expo run:ios --configuration Release
+python3 scripts/check_ios_archive.py /path/to/Release-iphonesimulator/Bonjour.app
+python3 scripts/check_ios_release.py /path/to/Release-iphonesimulator/Bonjour.app
+```
+
+The simulator check requires embedded JavaScript, launches the installed app repeatedly without Metro, and fails if the process exits during startup. A successful development-server launch does not replace this test.
 
 For a direct upload, copy the export options to a temporary file and change `destination` from `export` to `upload`, then run the export command with that file. This submits the build to App Store Connect, not public App Store review. An App Store Connect app record with the same bundle ID is required.
 

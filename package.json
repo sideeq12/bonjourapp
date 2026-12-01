@@ -8,7 +8,8 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "archive:ios": "bash scripts/archive-ios-release.sh"
   },
   "dependencies": {
     "@expo-google-fonts/dm-sans": "^0.4.0",
