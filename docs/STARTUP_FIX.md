@@ -16,4 +16,4 @@ The packaged React.framework was the debug binary. Local test-only tarball overr
 
 `scripts/archive-ios-release.sh` applies this pipeline. `scripts/check_ios_archive.py` rejects the original build 1 archive and accepts the corrected Release runtime. `scripts/check_ios_release.py` checks three standalone cold launches; the corrected runtime passed all three and restored the saved Home screen. The initial, source-build-only experiment did not fix the issue and is not included in the final configuration.
 
-Physical iPhone verification of the replacement TestFlight build remains necessary after Apple processes the upload.
+The guarded production archive identified itself as version 1.0.0 build 2 and passed runtime verification. The signed build 2 package was uploaded successfully to App Store Connect on November 30, 2026. An additional isolated fresh-install check reached onboarding without a crash. Physical iPhone verification of the replacement TestFlight build remains necessary after Apple processes the upload.

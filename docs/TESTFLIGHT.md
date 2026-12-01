@@ -15,13 +15,15 @@ Before the first upload, create a new iOS app in [App Store Connect](https://app
 
 The local distribution signing setup and version 1.0.0 build 1 export succeeded. The app record was created as Bonjours with SKU `bonjour-ios`; its bundle ID remains `com.bonjour.learning`.
 
-## Build 1 upload (superseded by startup fix)
+## Latest upload: build 2
 
-Apple accepted version **1.0.0 (build 1)** on November 30, 2026. The uploader reported “Uploaded package is processing” followed by “Upload succeeded”. Processing completion and tester availability have not been independently verified.
+Apple accepted version **1.0.0 (build 2)** on November 30, 2026. The uploader reported “Upload succeeded”; processing completion and installability on a physical iPhone have not been independently verified.
 
-[Open Bonjours in TestFlight](https://appstoreconnect.apple.com/apps/6840914386/testflight/ios). After processing, add build 1 to an internal testing group and select the intended testers. External availability may require beta review.
+Build 2 corrects the debug/release native runtime mismatch that caused build 1 to close immediately. The corrected standalone release passed three cold launches with saved data and one isolated fresh-install startup. The actual build 2 archive passed the production runtime and build-number guards. See [STARTUP_FIX.md](STARTUP_FIX.md).
 
-Apple reported missing framework dSYMs for React, ReactNativeDependencies and Hermes. These did not block upload, but crash reports inside those frameworks may lack symbols until the matching vendor dSYMs are supplied. Apple also noted the future April 2027 requirement for the iOS 27 SDK; the current iOS 26.5 SDK upload was accepted.
+[Open Bonjours in TestFlight](https://appstoreconnect.apple.com/apps/6840914386/testflight/ios). After processing, select **1.0.0 (2)** and add it to the intended testing group if needed. Build 1 is superseded and should not be used for testing.
+
+Apple reported missing vendor framework dSYMs for React, ReactNativeDependencies and Hermes. These did not block upload. Apple also noted the future April 2027 requirement for the iOS 27 SDK; the current iOS 26.5 SDK upload was accepted.
 
 ## Local release without Expo cloud
 
