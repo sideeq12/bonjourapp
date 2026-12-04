@@ -26,5 +26,6 @@ xcodebuild archive \
   -archivePath "$archive_path" \
   DEVELOPMENT_TEAM="$team_id" CODE_SIGNING_ALLOWED=NO \
   MARKETING_VERSION="$app_version" CURRENT_PROJECT_VERSION="$build_number"
+python3 scripts/prepare_ios_archive.py "$archive_path" --team "$team_id" --entitlements ios/Bonjour/Bonjour.entitlements
 python3 scripts/check_ios_archive.py "$archive_path" --expected-build "$build_number"
 echo "Release archive passed the runtime guard: $archive_path"

@@ -27,3 +27,7 @@ Reference: `sideeq12/bonjour` commit `92c274c553b184680aedf20c08fd85506a002e51`.
 ## Acceptance still required
 
 Physical iPhone testing: email confirmation/recovery, Google and Apple cancellation/success, account switching, offline/reconnect drafts, quiz end-to-end, mock expiry/background/multi-device conflict, microphone denial/interruption, private upload/playback, deletion of a test account, VoiceOver and largest Dynamic Type. Android JavaScript exports passed; no Android native binary was built. Live provider and deletion checks require owner-side configuration described in NATIVE_SETUP.md. Do not interpret startup survival as full functional parity verification.
+
+The signed simulator Release rebuild passed three cold launches and the Home screen was visually inspected with restored guest data and no Keychain error. Simulator build used `CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES=YES` to accommodate the precompiled React headers. The device archive uses the normal guarded pipeline.
+
+Distribution export succeeded for version 1.1.0 (3). The exported IPA passed deep signature verification, the production runtime guard, and explicit Apple/Keychain entitlement checks. The validated local artifact is `release/Bonjour-1.1.0-build3.ipa` (ignored by Git). It has not been uploaded to TestFlight; live provider/backend setup and acceptance remain pending.

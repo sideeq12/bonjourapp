@@ -1,3 +1,9 @@
+# TestFlight
+
+## Version 1.1.0 (3)
+
+The signed IPA is built and validated locally at `release/Bonjour-1.1.0-build3.ipa`. It has not been uploaded. Complete the owner-side [native setup](NATIVE_SETUP.md) and live acceptance checks before distributing this account-based update. The final IPA passed signature, runtime, Apple Sign In and private Keychain entitlement guards.
+
 # TestFlight release
 
 Bonjour uses bundle ID `com.bonjour.learning`, version `1.0.0`, build `2`, and Apple team `C7U69RT62K`. Increase the iOS build number in `app.json` for each subsequent upload. Keep the version and build number in generated native files aligned when using an existing prebuild.
@@ -46,6 +52,8 @@ xcodebuild -exportArchive \
   -exportPath /tmp/Bonjour-AppStore \
   -exportOptionsPlist scripts/ExportOptions.plist \
   -allowProvisioningUpdates
+
+python3 scripts/check_ios_distribution.py /tmp/Bonjour-AppStore/Bonjour.ipa
 ```
 
 Before submission, run a standalone **Release** simulator build and the startup regression check:
@@ -55,6 +63,8 @@ npx expo run:ios --configuration Release
 python3 scripts/check_ios_archive.py /path/to/Release-iphonesimulator/Bonjour.app
 python3 scripts/check_ios_release.py /path/to/Release-iphonesimulator/Bonjour.app
 ```
+
+The archive pipeline preserves requested capabilities with an intermediate ad-hoc signature before Xcode performs real distribution signing. The IPA check verifies the final signature and Apple/Keychain entitlements; export success alone is insufficient.
 
 The simulator check requires embedded JavaScript, launches the installed app repeatedly without Metro, and fails if the process exits during startup. A successful development-server launch does not replace this test.
 
