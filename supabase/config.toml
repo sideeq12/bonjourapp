@@ -1,0 +1,7 @@
+project_id = "diyrbbtqrfqovnmvrpma"
+[functions.delete-account]
+verify_jwt = false
+[functions.native-apple-authorize]
+verify_jwt = false
+# Each function explicitly verifies the caller using Auth getUser. This also
+# supports the project's current publishable key rather than legacy JWT keys.

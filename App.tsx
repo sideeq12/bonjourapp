@@ -1,4 +1,3 @@
-import { stopSpeech } from "./src/services/speech";
 import React, { useEffect } from "react";
 import { View, Pressable, ActivityIndicator, AppState } from "react-native";
 import { NavigationContainer, DefaultTheme } from "@react-navigation/native";
@@ -7,7 +6,6 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { useFonts } from "expo-font";
-
 import {
   House,
   GraduationCap,
@@ -15,51 +13,131 @@ import {
   ClipboardList,
   ChartNoAxesColumn,
   UserRound,
+  Settings2,
 } from "lucide-react-native";
 import { Provider, useBonjour } from "./src/state";
+import { AuthProvider, useAuth } from "./src/auth/AuthProvider";
+import { CloudProvider } from "./src/cloud/CloudProvider";
+import { Home, Practice, Progress, Sample } from "./src/features/samples";
 import {
-  Home,
   Learn,
-  Practice,
-  Exams,
-  Progress,
-  Lesson,
-  Quiz,
-  Skill,
+  ModuleScreen,
+  ModulePractice,
+  QuizScreen,
+} from "./src/features/learning";
+import { TaskScreen } from "./src/features/tasks";
+import { Exams, MockScreen } from "./src/features/mocks";
+import {
+  Account,
+  DeleteAccount,
+  StudyPlan,
   Settings,
-  Onboarding,
-} from "./src/screens";
-import { c, T, Button } from "./src/ui/theme";
+} from "./src/features/account";
+import { stopSpeech } from "./src/services/speech";
+import { T, Button, c, s } from "./src/ui/theme";
 const Stack = createNativeStackNavigator(),
   Tabs = createBottomTabNavigator();
+const Detail = createNativeStackNavigator();
+const tabEntries: any[] = [
+  [Home, "Home", House],
+  [Learn, "Learn", GraduationCap],
+  [Practice, "Practice", BookOpen],
+  [Exams, "Exams", ClipboardList],
+  [Progress, "Progress", ChartNoAxesColumn],
+];
+function HeaderActions({ navigation }: any) {
+  return (
+    <View style={s.row}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="My study plan and settings"
+        onPress={() => navigation.navigate("Settings")}
+        style={{ padding: 12 }}
+      >
+        <Settings2 size={23} color={c.green} accessible={false} />
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="Account"
+        onPress={() => navigation.navigate("Account")}
+        style={{ padding: 12 }}
+      >
+        <UserRound size={23} color={c.green} accessible={false} />
+      </Pressable>
+    </View>
+  );
+}
+function TabStack({ route }: any) {
+  const component = tabEntries.find((x) => x[1] === route.name)[0];
+  return (
+    <Detail.Navigator
+      screenOptions={{
+        headerTintColor: c.green,
+        headerStyle: { backgroundColor: c.bg },
+        headerShadowVisible: false,
+        headerTitleStyle: { fontFamily: "Manrope_700Bold" },
+        contentStyle: { backgroundColor: c.bg },
+      }}
+    >
+      <Detail.Screen
+        name={route.name + "Root"}
+        component={component}
+        options={({ navigation }) => ({
+          headerTitle: () => (
+            <T
+              style={{
+                fontFamily: "Manrope_800ExtraBold",
+                fontSize: 29,
+                letterSpacing: -1.6,
+                lineHeight: 38,
+              }}
+            >
+              bonjour<T style={{ color: c.dot, fontSize: 29 }}>.</T>
+            </T>
+          ),
+          headerRight: () => <HeaderActions navigation={navigation} />,
+        })}
+      />
+      <Detail.Screen
+        name="Module"
+        component={ModuleScreen}
+        options={{ title: "Learn" }}
+      />
+      <Detail.Screen
+        name="ModulePractice"
+        component={ModulePractice}
+        options={{ title: "Module practice" }}
+      />
+      <Detail.Screen
+        name="Quiz"
+        component={QuizScreen}
+        options={{ title: "Module quiz" }}
+      />
+      <Detail.Screen
+        name="Task"
+        component={TaskScreen}
+        options={{ title: "Write it. Say it." }}
+      />
+      <Detail.Screen
+        name="Mock"
+        component={MockScreen}
+        options={{ title: "Timed mock" }}
+      />
+      <Detail.Screen
+        name="Sample"
+        component={Sample}
+        options={({ route }: any) => ({
+          title: route.params.skill + " sample",
+        })}
+      />
+    </Detail.Navigator>
+  );
+}
 function TabScreens() {
   return (
     <Tabs.Navigator
-      screenOptions={({ navigation }) => ({
-        headerTitle: () => (
-          <T
-            style={{
-              fontFamily: "Manrope_800ExtraBold",
-              fontSize: 29,
-              letterSpacing: -1.6,
-              lineHeight: 38,
-            }}
-          >
-            bonjour<T style={{ color: c.dot, fontSize: 29 }}>.</T>
-          </T>
-        ),
-        headerStyle: { backgroundColor: c.bg },
-        headerShadowVisible: false,
-        headerRight: () => (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="My study plan and settings"
-            onPress={() => navigation.navigate("Settings")}
-            style={{ padding: 14 }}
-          >
-            <UserRound size={23} color={c.green} />
-          </Pressable>
-        ),
+      screenOptions={{
+        headerShown: false,
         tabBarActiveTintColor: c.green,
         tabBarInactiveTintColor: c.inactive,
         tabBarStyle: {
@@ -68,19 +146,13 @@ function TabScreens() {
         },
         tabBarLabelStyle: { fontFamily: "DMSans_700Bold", fontSize: 12 },
         tabBarHideOnKeyboard: true,
-      })}
+      }}
     >
-      {[
-        [Home, "Home", House],
-        [Learn, "Learn", GraduationCap],
-        [Practice, "Practice", BookOpen],
-        [Exams, "Exams", ClipboardList],
-        [Progress, "Progress", ChartNoAxesColumn],
-      ].map(([component, name, Icon]: any) => (
+      {tabEntries.map(([, name, Icon]) => (
         <Tabs.Screen
           key={name}
           name={name}
-          component={component}
+          component={TabStack}
           options={{
             tabBarIcon: ({ focused, color }) => (
               <View
@@ -110,52 +182,38 @@ function TabScreens() {
 function Welcome(props: any) {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: c.onboard }}>
-      <Onboarding {...props} />
+      <StudyPlan {...props} />
     </SafeAreaView>
   );
 }
 function Root() {
+  const local = useBonjour(),
+    auth = useAuth();
   useEffect(() => {
-    const sub = AppState.addEventListener("change", (state) => {
-      if (state !== "active") stopSpeech();
+    const sub = AppState.addEventListener("change", (s) => {
+      if (s !== "active") stopSpeech();
     });
     return () => sub.remove();
   }, []);
-  const { state, ready, error, retry, recover } = useBonjour();
-  if (!ready)
+  if (!local.ready || !auth.ready)
     return (
       <SafeAreaView
-        style={{
-          flex: 1,
-          padding: 24,
-          justifyContent: "center",
-          backgroundColor: c.bg,
-        }}
+        style={{ flex: 1, backgroundColor: c.bg, justifyContent: "center" }}
       >
-        {error ? (
-          <>
-            <T>{error}</T>
-            <Button title="Retry reading saved progress" onPress={retry} />
-            <Button
-              secondary
-              title="Reset unreadable local data"
-              onPress={recover}
-            />
-          </>
-        ) : (
-          <ActivityIndicator color={c.green} />
-        )}
+        <ActivityIndicator color={c.green} />
       </SafeAreaView>
     );
+  const welcome =
+    !auth.session && !local.state.profile && !local.state.onboardingDismissed;
   return (
     <View style={{ flex: 1 }}>
-      {error && (
+      {local.error && (
         <SafeAreaView
           edges={["top"]}
           style={{ backgroundColor: c.wrong, padding: 12 }}
         >
-          <T>{error}</T>
-          <Button title="Retry saving" onPress={retry} />
+          <T accessibilityRole="alert">{local.error}</T>
+          <Button title="Retry device save" onPress={local.retry} />
         </SafeAreaView>
       )}
       <NavigationContainer
@@ -172,6 +230,10 @@ function Root() {
         }}
       >
         <Stack.Navigator
+          key={
+            (auth.session?.user.id ?? "guest") +
+            (auth.recovery ? "-recovery" : "")
+          }
           screenOptions={{
             headerTintColor: c.green,
             headerStyle: { backgroundColor: c.bg },
@@ -180,11 +242,17 @@ function Root() {
             contentStyle: { backgroundColor: c.bg },
           }}
         >
-          {!state.profile ? (
+          {welcome ? (
             <Stack.Screen
               name="Welcome"
               component={Welcome}
               options={{ headerShown: false }}
+            />
+          ) : auth.recovery ? (
+            <Stack.Screen
+              name="Recovery"
+              component={Account}
+              options={{ title: "Reset password" }}
             />
           ) : (
             <>
@@ -194,29 +262,56 @@ function Root() {
                 options={{ headerShown: false }}
               />
               <Stack.Screen
-                name="Lesson"
-                component={Lesson}
+                name="Module"
+                component={ModuleScreen}
                 options={{ title: "Learn" }}
               />
               <Stack.Screen
-                name="Quiz"
-                component={Quiz}
+                name="ModulePractice"
+                component={ModulePractice}
                 options={{ title: "Module practice" }}
               />
               <Stack.Screen
-                name="Skill"
-                component={Skill}
-                options={({ route }: any) => ({ title: route.params.skill })}
+                name="Quiz"
+                component={QuizScreen}
+                options={{ title: "Module quiz" }}
+              />
+              <Stack.Screen
+                name="Task"
+                component={TaskScreen}
+                options={{ title: "Write it. Say it." }}
+              />
+              <Stack.Screen
+                name="Mock"
+                component={MockScreen}
+                options={{ title: "Timed mock" }}
+              />
+              <Stack.Screen
+                name="Sample"
+                component={Sample}
+                options={({ route }: any) => ({
+                  title: route.params.skill + " sample",
+                })}
+              />
+              <Stack.Screen
+                name="Account"
+                component={Account}
+                options={{ title: "Account" }}
+              />
+              <Stack.Screen
+                name="DeleteAccount"
+                component={DeleteAccount}
+                options={{ title: "Delete account" }}
+              />
+              <Stack.Screen
+                name="StudyPlan"
+                component={StudyPlan}
+                options={{ title: "My study plan" }}
               />
               <Stack.Screen
                 name="Settings"
                 component={Settings}
                 options={{ title: "Settings" }}
-              />
-              <Stack.Screen
-                name="Onboarding"
-                component={Onboarding}
-                options={{ title: "Edit study plan" }}
               />
             </>
           )}
@@ -243,9 +338,13 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StatusBar style="dark" />
-      <Provider>
-        <Root />
-      </Provider>
+      <AuthProvider>
+        <Provider>
+          <CloudProvider>
+            <Root />
+          </CloudProvider>
+        </Provider>
+      </AuthProvider>
     </SafeAreaProvider>
   );
 }

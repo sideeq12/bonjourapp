@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bonjour",
     "slug": "bonjour",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "default",
     "userInterfaceStyle": "light",
     "ios": {
@@ -12,8 +12,9 @@
         "NSMicrophoneUsageDescription": "Record your French response for private playback and self-review.",
         "ITSAppUsesNonExemptEncryption": false
       },
-      "buildNumber": "2",
-      "appleTeamId": "C7U69RT62K"
+      "buildNumber": "3",
+      "appleTeamId": "C7U69RT62K",
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.bonjour.learning",
@@ -28,8 +29,13 @@
       ],
       "@react-native-community/datetimepicker",
       "expo-font",
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-sharing",
+      "expo-apple-authentication"
     ],
-    "icon": "./assets/icon.png"
+    "icon": "./assets/icon.png",
+    "scheme": "com.bonjour.learning"
   }
 }

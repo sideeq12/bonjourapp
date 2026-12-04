@@ -27,8 +27,14 @@ export const c = {
   onboard: "#F3F6EE",
   answer: "#E8EFDF",
   answerBorder: "#B3C6AB",
-  answerSelected: "#DCEACB",
+  selectedBorder: "#3C754B",
+  answerSelected: "#E5EFD9",
   positive: "#EAF2DF",
   wrong: "#FFF0E9",
+  timer: "#E5EDDF",
+  timerText: "#274936",
+  timerUrgent: "#FFF0DB",
+  timerUrgentText: "#794A14",
+  flagged: "#BD8D36",
 };
 export const spacing = [4, 8, 12, 16, 20, 24, 32, 40];

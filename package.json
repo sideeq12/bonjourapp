@@ -1,6 +1,6 @@
 {
   "name": "bonjour-native",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -8,7 +8,7 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test": "node --test tests/*.test.ts",
     "archive:ios": "bash scripts/archive-ios-release.sh"
   },
   "dependencies": {
@@ -16,25 +16,37 @@
     "@expo-google-fonts/manrope": "^0.4.0",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-community/datetimepicker": "9.2.1",
+    "@react-native-community/netinfo": "12.0.1",
     "@react-navigation/bottom-tabs": "^7.3.0",
     "@react-navigation/native": "^7.1.0",
     "@react-navigation/native-stack": "^7.3.0",
+    "@supabase/supabase-js": "^2.120.0",
     "expo": "~58.1.0",
+    "expo-apple-authentication": "~58.0.3",
     "expo-audio": "~58.0.12",
+    "expo-auth-session": "~58.0.20",
+    "expo-crypto": "~58.0.9",
     "expo-file-system": "~58.0.15",
     "expo-font": "~58.0.12",
+    "expo-secure-store": "~58.0.3",
+    "expo-sharing": "~58.0.24",
     "expo-speech": "~58.0.4",
     "expo-status-bar": "~58.0.5",
+    "expo-web-browser": "~58.1.0",
     "lucide-react-native": "^1.84.0",
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.30.1",
-    "react-native-svg": "15.16.0"
+    "react-native-svg": "15.16.0",
+    "react-native-url-polyfill": "^4.0.0"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
     "prettier": "^3.10.1",
     "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

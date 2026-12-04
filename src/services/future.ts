@@ -17,3 +17,9 @@ export interface FutureReviewService {
     missedQuestionIds: string[],
   ): Promise<{ lessonIds: string[] }>;
 }
+
+// Ports only: no provider is configured or called by the parity release.
+export interface FutureAudioService {
+  generate(text:string,language:'fr'):Promise<{audioUrl:string;expiresAt:string}>;
+  transcribe(localUri:string,consentToUpload:boolean):Promise<{text:string;language:string}>;
+}

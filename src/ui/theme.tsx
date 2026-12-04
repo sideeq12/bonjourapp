@@ -45,8 +45,12 @@ export function Button({
       style={({ pressed }) => [
         s.button,
         {
-          backgroundColor: secondary ? c.surface : c.lime,
-          borderColor: selected ? c.green : c.border,
+          backgroundColor: selected
+            ? c.answerSelected
+            : secondary
+              ? c.surface
+              : c.lime,
+          borderColor: selected ? c.selectedBorder : c.border,
           opacity: disabled ? 0.45 : pressed ? 0.7 : 1,
         },
       ]}

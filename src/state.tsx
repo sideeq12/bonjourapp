@@ -5,88 +5,113 @@ import React, {
   useEffect,
   useRef,
 } from "react";
-import { Alert } from "react-native";
-import { initialState, type State } from "./domain/learning";
-import { load, persist } from "./services/storage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import type { Plan } from "./cloud/models";
+export type LocalState = {
+  version: 2;
+  profile: Plan | null;
+  onboardingDismissed: boolean;
+  drafts: Record<string, string>;
+  skills: string[];
+  audio: boolean;
+};
+const initial = (): LocalState => ({
+  version: 2,
+  profile: null,
+  onboardingDismissed: false,
+  drafts: {},
+  skills: [],
+  audio: true,
+});
+export const defaultPlan: Plan = {
+  name: "Learner",
+  exam: "TCF Canada",
+  examDate: null,
+  level: "",
+  target: "Still exploring",
+  daily: "15 min",
+};
 const Context = createContext<{
-  state: State;
-  update: (fn: (s: State) => State) => void;
+  state: LocalState;
+  update: (fn: (s: LocalState) => LocalState) => void;
   ready: boolean;
   error: string | null;
   retry: () => void;
-  recover: () => void;
 }>(null as any);
 export const useBonjour = () => useContext(Context);
-export function Provider({ children }: any) {
-  const [state, setState] = useState(initialState),
+export function Provider({ children }: React.PropsWithChildren) {
+  const [state, set] = useState(initial),
     [ready, setReady] = useState(false),
     [error, setError] = useState<string | null>(null);
-  const current = useRef(state);
-  const retry = () => {
-    load()
-      .then((s) => {
-        current.current = s;
-        setState(s);
-        setError(null);
-        setReady(true);
-      })
-      .catch((e) => setError(String(e)));
-  };
-  useEffect(retry, []);
-  const update = (fn: (s: State) => State) => {
-    const next = fn(current.current);
+  const current = useRef(state),
+    queue = useRef(Promise.resolve());
+  const save = (next: LocalState) => {
     current.current = next;
-    setState(next);
-    persist(next)
+    set(next);
+    const value = JSON.stringify(next);
+    queue.current = queue.current
+      .catch(() => {})
+      .then(() => AsyncStorage.setItem("bonjour.guest.v2", value));
+    void queue.current
       .then(() => setError(null))
-      .catch(() => {
+      .catch(() =>
         setError(
-          "Progress could not be saved. Free device storage and try again.",
-        );
-        Alert.alert(
-          "Progress is not saved",
-          "Keep the app open and retry saving from the notice.",
-        );
-      });
+          "Device storage could not save your work. Retry when space is available.",
+        ),
+      );
   };
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      let next = initial();
+      try {
+        const raw = await AsyncStorage.getItem("bonjour.guest.v2");
+        if (raw) next = { ...next, ...JSON.parse(raw) };
+        else {
+          const legacy = JSON.parse(
+            (await AsyncStorage.getItem("bonjour.device.v1")) ?? "null",
+          );
+          if (legacy) {
+            next = {
+              ...next,
+              profile: legacy.profile
+                ? {
+                    ...legacy.profile,
+                    daily: legacy.profile.daily?.replace(" minutes", " min"),
+                  }
+                : null,
+              audio: legacy.audio ?? true,
+              drafts: legacy.drafts ?? {},
+              skills: legacy.skills ?? [],
+            };
+          }
+        }
+        if (live) {
+          current.current = next;
+          set(next);
+          setReady(true);
+        }
+      } catch {
+        if (live) {
+          setError(
+            "Guest study plan could not be read. Account data is unaffected.",
+          );
+          setReady(true);
+        }
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, []);
   return (
     <Context.Provider
       value={{
         state,
-        update,
         ready,
         error,
-        recover: () =>
-          Alert.alert(
-            "Reset unreadable local data?",
-            "This permanently removes the saved study plan, drafts, and progress on this device.",
-            [
-              { text: "Cancel", style: "cancel" },
-              {
-                text: "Reset data",
-                style: "destructive",
-                onPress: () => {
-                  const next = initialState();
-                  persist(next)
-                    .then(() => {
-                      current.current = next;
-                      setState(next);
-                      setError(null);
-                      setReady(true);
-                    })
-                    .catch(() =>
-                      setError(
-                        "Could not reset local storage. Free device storage and retry.",
-                      ),
-                    );
-                },
-              },
-            ],
-          ),
-        retry: () => {
-          if (ready) update((s) => ({ ...s }));
-          else retry();
-        },
+        update: (fn) => save(fn(current.current)),
+        retry: () => save(current.current),
       }}
     >
       {children}
