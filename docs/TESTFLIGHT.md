@@ -17,7 +17,7 @@ The local distribution signing setup and version 1.0.0 build 1 export succeeded.
 
 ## Latest upload: build 2
 
-Apple accepted version **1.0.0 (build 2)** on November 30, 2026. The uploader reported “Upload succeeded”; processing completion and installability on a physical iPhone have not been independently verified.
+Apple accepted version **1.0.0 (build 2)** on November 30, 2026. The uploader reported “Upload succeeded”; the owner subsequently confirmed that build 2 works on their iPhone.
 
 Build 2 corrects the debug/release native runtime mismatch that caused build 1 to close immediately. The corrected standalone release passed three cold launches with saved data and one isolated fresh-install startup. The actual build 2 archive passed the production runtime and build-number guards. See [STARTUP_FIX.md](STARTUP_FIX.md).
 
@@ -39,10 +39,10 @@ npx expo prebuild --platform ios
 Generate the production archive with the guarded pipeline. It clears test-only runtime overrides and refreshes cached runtime podspecs before building, then inspects the actual packaged React binary to reject a debug/release C++ layout mismatch:
 
 ```sh
-npm run archive:ios -- /tmp/Bonjour-Build2.xcarchive
+npm run archive:ios -- /tmp/Bonjour-1.1.0.xcarchive
 
 xcodebuild -exportArchive \
-  -archivePath /tmp/Bonjour-Build2.xcarchive \
+  -archivePath /tmp/Bonjour-1.1.0.xcarchive \
   -exportPath /tmp/Bonjour-AppStore \
   -exportOptionsPlist scripts/ExportOptions.plist \
   -allowProvisioningUpdates
@@ -68,6 +68,8 @@ References: [Apple upload guidance](https://developer.apple.com/help/app-store-c
 
 ## Beta testing notes
 
+For version 1.1.0 (3), first complete [native provider and backend setup](NATIVE_SETUP.md). The new account-deletion functions must be deployed before testing deletion. Review the [parity checklist](NATIVE_PARITY.md) for unverified live flows.
+
 Suggested “What to Test” text:
 
-> Try onboarding with and without an exam date. Study all three Module 1 lessons, then complete its 20-question quiz in Practice. Check that a score of 16/20 unlocks Module 2 immediately. Leave a quiz after checking an answer, restart the app, and resume. Try a lower-scoring retry and verify that the best score stays unchanged. Test writing drafts, French speech, microphone denial, recording playback/deletion, large text, VoiceOver, and offline lessons. No account is required.
+> Complete a study plan without an exam date. Sign in and compare your account progress with the web app. Study all four lessons in an unlocked module, resume its 20-question quiz, and submit it. Check that a server-confirmed 16/20 pass unlocks the next module and a failed retake preserves that pass. Test task drafts, private recording upload/playback, Google/Apple callbacks and recovery links. Start TCF and TEF mocks, background/reopen the app, flag questions, test TEF section locking and draft conflict recovery, and share writing responses. Test microphone denial, VoiceOver, large text, offline cached lessons and account switching. Use only a disposable account when testing permanent account deletion.
